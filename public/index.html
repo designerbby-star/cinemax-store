@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CINEMAX STORE | Your Ultimate Entertainment Hub</title>
+<style>
+:root {
+  --bg:#090b12;
+  --panel:#141824;
+  --gold:#f5bd38;
+  --text:#ffffff;
+  --muted:#a5aaba;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+header{
+  height:76px;padding:0 6%;
+  display:flex;align-items:center;
+  justify-content:space-between;
+  background:#0d1019;
+  border-bottom:1px solid #252a38;
+  position:sticky;top:0;z-index:10;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:25px}
+nav a{color:#ddd;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.actions{display:flex;gap:12px;align-items:center}
+button{cursor:pointer;border:0;font-weight:bold}
+.login{background:transparent;color:white}
+.signup{background:var(--gold);padding:11px 17px;border-radius:5px}
+.hero{
+  min-height:480px;padding:90px 7%;
+  display:flex;align-items:center;
+  background:
+  linear-gradient(90deg,#090b12 10%,rgba(9,11,18,.85) 48%,rgba(9,11,18,.15)),
+  linear-gradient(0deg,#090b12,transparent 65%),
+  radial-gradient(ellipse at 75% 35%,#713d54,#28334c 45%,#101522 80%);
+}
+.hero-content{max-width:590px}
+.tag{color:var(--gold);font-size:13px;font-weight:bold;letter-spacing:3px}
+.hero h1{font-size:clamp(38px,6vw,65px);margin:18px 0;line-height:1.05}
+.hero p{color:#d0d3dc;line-height:1.8;max-width:490px}
+.hero-buttons{display:flex;gap:13px;margin-top:27px}
+.primary{background:var(--gold);padding:14px 22px;border-radius:5px}
+.secondary{background:#333b4b;color:white;padding:14px 22px;border-radius:5px}
+main{padding:38px 6% 70px}
+.section-heading{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:22px;gap:15px
+}
+.section-heading h2{font-size:23px}
+.section-heading span{color:var(--gold);font-size:13px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.category{
+ padding:10px 17px;border:1px solid #303748;
+ border-radius:22px;background:transparent;color:#ddd
+}
+.category.active,.category:hover{
+ background:var(--gold);color:#111;border-color:var(--gold)
+}
+.search{margin-bottom:32px}
+.search input{
+ width:100%;background:var(--panel);
+ border:1px solid #303748;padding:15px;
+ color:white;border-radius:7px;font-size:15px;outline:none
+}
+.movie-grid{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px
+}
+.movie-card{min-width:0;cursor:pointer}
+.poster{
+ height:240px;border-radius:9px;overflow:hidden;
+ display:flex;align-items:end;padding:15px;
+ background:linear-gradient(145deg,#273d56,#a05a55 50%,#171a2a);
+ position:relative;
+ transition:transform .25s
+}
+.movie-card:nth-child(2n) .poster{
+ background:linear-gradient(145deg,#483d66,#bb8051,#151a2b)
+}
+.movie-card:nth-child(3n) .poster{
+ background:linear-gradient(145deg,#154b50,#7b8c65,#181d2b)
+}
+.movie-card:nth-child(4n) .poster{
+ background:linear-gradient(145deg,#5b2941,#a36b42,#161c2a)
+}
+.poster:hover{transform:translateY(-5px)}
+.poster strong{font-size:19px;text-shadow:0 2px 8px #000}
+.movie-card h3{font-size:15px;margin:12px 0 6px}
+.movie-card p{font-size:12px;color:var(--muted)}
+.empty{color:var(--muted);padding:25px;grid-column:1/-1}
+footer{
+ border-top:1px solid #252a38;padding:30px 6%;
+ color:var(--muted);text-align:center;font-size:13px;line-height:2
+}
+footer strong{color:var(--gold)}
+@media(max-width:900px){
+ .movie-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ nav{gap:12px}
+}
+@media(max-width:600px){
+ header{padding:0 4%;height:65px}
+ .logo{font-size:18px}
+ nav{display:none}
+ .signup{padding:9px 11px}
+ main{padding:30px 4%}
+ .hero{min-height:420px;padding:65px 6%}
+ .movie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .poster{height:210px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CINEMAX <span>STORE</span></div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#movies">Movies</a>
+    <a href="#categories">Categories</a>
+    <a href="#about">About</a>
+  </nav>
+  <div class="actions">
+    <button class="login" onclick="alert('Login feature coming soon!')">Login</button>
+    <button class="signup" onclick="alert('Registration coming soon!')">Sign Up</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="tag">YOUR ULTIMATE ENTERTAINMENT HUB</div>
+    <h1>Unlimited Stories.<br> Endless Entertainment.</h1>
+    <p>Discover amazing movies, explore new worlds and enjoy your favourite entertainment in one place.</p>
+    <div class="hero-buttons">
+      <button class="primary" onclick="document.getElementById('movies').scrollIntoView({behavior:'smooth'})">Explore Movies</button>
+      <button class="secondary" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Browse Categories</button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="section-heading" id="categories">
+    <h2>Explore Categories</h2>
+    <span>DISCOVER MORE</span>
+  </div>
+
+  <div class="categories">
+    <button class="category active" data-category="All">All</button>
+    <button class="category" data-category="Action">Action</button>
+    <button class="category" data-category="Adventure">Adventure</button>
+    <button class="category" data-category="Drama">Drama</button>
+    <button class="category" data-category="Comedy">Comedy</button>
+    <button class="category" data-category="Thriller">Thriller</button>
+    <button class="category" data-category="Sci-Fi">Sci-Fi</button>
+  </div>
+
+  <div class="section-heading" id="movies">
+    <h2>Featured Movies</h2>
+    <span>EXPLORE OUR COLLECTION</span>
+  </div>
+
+  <div class="search">
+    <input id="search" type="search" placeholder="Search movies by title or category...">
+  </div>
+
+  <div class="movie-grid" id="movieGrid"></div>
+</main>
+
+<footer id="about">
+  <strong>CINEMAX STORE</strong><br>
+  Your Ultimate Entertainment Hub.<br>
+  © 2026 CINEMAX STORE. All rights reserved.
+</footer>
+
+<script>
+const movies = [
+ {title:"The Last Horizon",category:"Adventure",year:"2026"},
+ {title:"Shadow Mission",category:"Action",year:"2026"},
+ {title:"Beyond Tomorrow",category:"Sci-Fi",year:"2025"},
+ {title:"Hidden Truth",category:"Thriller",year:"2026"},
+ {title:"Life Unscripted",category:"Drama",year:"2025"},
+ {title:"The Great Escape",category:"Action",year:"2026"},
+ {title:"Wild Journey",category:"Adventure",year:"2025"},
+ {title:"Funny Business",category:"Comedy",year:"2026"},
+ {title:"Dark Secrets",category:"Thriller",year:"2025"},
+ {title:"New Beginning",category:"Drama",year:"2026"}
+];
+
+let selectedCategory = "All";
+
+function displayMovies(){
+ const query = document.getElementById("search").value.toLowerCase();
+ const filtered = movies.filter(movie =>
+  (selectedCategory === "All" || movie.category === selectedCategory) &&
+  (movie.title.toLowerCase().includes(query) ||
+   movie.category.toLowerCase().includes(query))
+ );
+
+ const grid = document.getElementById("movieGrid");
+ grid.innerHTML = "";
+
+ if(!filtered.length){
+  grid.innerHTML='<div class="empty">No movies found. Try another search.</div>';
+  return;
+ }
+
+ filtered.forEach(movie=>{
+  const card=document.createElement("div");
+  card.className="movie-card";
+  const poster=document.createElement("div");
+  poster.className="poster";
+  const title=document.createElement("strong");
+  title.textContent=movie.title;
+  poster.appendChild(title);
+  const heading=document.createElement("h3");
+  heading.textContent=movie.title;
+  const details=document.createElement("p");
+  details.textContent=movie.category+" • "+movie.year;
+  card.append(poster,heading,details);
+  grid.appendChild(card);
+ });
+}
+
+document.querySelectorAll(".category").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  selectedCategory=button.dataset.category;
+  displayMovies();
+ });
+});
+
+document.getElementById("search").addEventListener("input",displayMovies);
+displayMovies();
+</script>
+
+</body>
+</html>
