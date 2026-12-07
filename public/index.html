@@ -1,246 +1,312 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sw">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CINEMAX STORE | Your Ultimate Entertainment Hub</title>
+<meta name="theme-color" content="#080808">
+<title>iJ Cinemax Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#090b12;
-  --panel:#141824;
-  --gold:#f5bd38;
-  --text:#ffffff;
-  --muted:#a5aaba;
+:root{--gold:#d6aa45;--gold-light:#f4d17b;--black:#080808;--panel:#171717;--muted:#999}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:#fff;font-family:Inter,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}
+header{height:76px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:rgba(8,8,8,.96);border-bottom:1px solid #242424;backdrop-filter:blur(15px)}
+.logo{font-size:24px;font-weight:900;letter-spacing:-1px;white-space:nowrap}.ij,.store{color:var(--gold)}.cinemax{color:#fff}
+.top-navigation{display:flex;align-items:center;gap:26px}.top-navigation a{color:#bbb;font-size:13px;font-weight:600}.top-navigation a:hover,.top-navigation a.active{color:var(--gold)}
+.header-actions{display:flex;align-items:center;gap:12px}.search-box{display:flex;align-items:center;gap:7px;background:#1c1c1c;border:1px solid #333;border-radius:25px;padding:9px 12px}
+.search-box input{width:120px;color:white;background:transparent;border:0;outline:0;font-size:12px}
+.language{color:var(--gold);background:transparent;border:1px solid #555;border-radius:20px;padding:8px 12px;font-size:12px;font-weight:800}
+.profile-wrap{position:relative}.profile{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);background:#211b10;font-size:20px}
+.dropdown{display:none;position:absolute;right:0;top:48px;width:220px;padding:8px;background:#191919;border:1px solid #383838;border-radius:10px;box-shadow:0 10px 25px #0009}
+.dropdown.show{display:block;animation:appear .2s}.dropdown button{display:block;width:100%;text-align:left;color:white;background:none;border:0;padding:11px;border-radius:6px;font-size:13px}.dropdown button:hover{background:#292929;color:var(--gold)}
+.dropdown .user-email{padding:10px 11px;color:#aaa;font-size:11px;overflow-wrap:anywhere;border-bottom:1px solid #333;margin-bottom:5px}
+.hero{min-height:510px;display:flex;align-items:center;padding:60px 7%;background:linear-gradient(90deg,#080808 3%,rgba(8,8,8,.87) 38%,rgba(8,8,8,.2)),linear-gradient(0deg,#080808,transparent 35%),url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=85") center/cover;animation:heroZoom 16s ease-in-out infinite alternate}
+.hero-content{max-width:570px;animation:rise .8s ease both}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:3px}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.05;margin:18px 0;font-weight:900}.gold{color:var(--gold)}
+.hero p{max-width:470px;color:#ccc;font-size:14px;line-height:1.8}.hero-meta{margin:20px 0 25px;color:#ddd;font-size:12px}
+.primary-btn,.secondary-btn{padding:13px 21px;border-radius:5px;font-size:13px;font-weight:800;transition:.25s}
+.primary-btn{border:0;background:var(--gold);color:#111}.primary-btn:hover{background:var(--gold-light);transform:translateY(-3px);box-shadow:0 8px 25px #d6aa4535}
+.secondary-btn{margin-left:8px;background:#ffffff20;color:white;border:1px solid #ffffff40}
+main{padding:20px 5% 60px}.section{margin:35px 0 45px}.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.section-heading h2{margin:0;font-size:19px;font-weight:800}.view-all{color:var(--gold);border:0;background:none;font-size:12px}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.category{min-height:75px;display:grid;place-items:center;border:1px solid #303030;border-radius:9px;background:linear-gradient(135deg,#222,#111);color:#eee;font-size:13px;font-weight:800;cursor:pointer;transition:.25s}
+.category:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-4px)}
+.movie-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:17px}.movie-card{min-width:0;animation:rise .5s ease both;transition:.25s}.movie-card:hover{transform:translateY(-6px)}
+.poster{position:relative;height:245px;overflow:hidden;border:1px solid #292929;border-radius:8px;background:#222}.poster img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.movie-card:hover .poster img{transform:scale(1.07)}
+.poster:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#000a);pointer-events:none}
+.rating{position:absolute;z-index:2;top:9px;left:9px;padding:5px 7px;border-radius:4px;color:var(--gold);background:#080808dd;font-size:10px;font-weight:800}
+.play-button{position:absolute;z-index:3;bottom:12px;right:12px;width:35px;height:35px;border:0;border-radius:50%;color:#111;background:var(--gold);opacity:0;transition:.25s}.movie-card:hover .play-button{opacity:1}
+.movie-title{margin:10px 0 5px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.movie-info{color:#999;font-size:10px}
+.add-list{color:var(--gold);background:none;border:0;padding:8px 0;font-size:11px}.empty{display:none;padding:20px 0;color:#999;font-size:13px}
+.bottom-navigation{display:none}
+footer{padding:35px 5%;border-top:1px solid #292929;color:#888;text-align:center;font-size:12px;line-height:2}footer .logo{margin-bottom:10px}
+.modal{display:none;position:fixed;z-index:300;inset:0;align-items:center;justify-content:center;padding:20px;background:#000d}.modal.show{display:flex}
+.modal-box{width:100%;max-width:420px;padding:28px;border:1px solid #444;border-radius:12px;background:#181818;text-align:center;animation:rise .3s}
+.modal-box h2{color:var(--gold);margin:12px 0}.modal-box p{color:#bbb;font-size:13px;line-height:1.8}.close{float:right;color:white;border:0;background:none;font-size:23px}
+.auth-box{text-align:left}.auth-box .auth-subtitle{text-align:center;margin:0 0 20px}.auth-box label{display:block;color:#ccc;font-size:12px;margin:13px 0 6px}
+.auth-box input{width:100%;padding:12px 13px;border:1px solid #414141;border-radius:6px;background:#101010;color:white;outline:none}
+.auth-box input:focus{border-color:var(--gold)}.auth-submit{width:100%;margin-top:20px}
+.auth-switch{text-align:center;margin-top:17px!important}.auth-switch button,.forgot-btn{color:var(--gold);background:none;border:0;padding:0;font-size:12px}
+.auth-error{display:none;color:#ff8585!important;background:#3b1717;padding:10px;border-radius:6px;text-align:left;margin:12px 0!important}
+.auth-success{display:none;color:#a7e3b0!important;background:#17351d;padding:10px;border-radius:6px;text-align:left;margin:12px 0!important}
+.forgot-row{text-align:right;margin-top:10px}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroZoom{from{background-size:100%}to{background-size:108%}}
+@media(max-width:1000px){.movie-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.top-navigation{gap:14px}}
+@media(max-width:700px){
+body{padding-bottom:95px}header{height:68px;padding:0 4%}header .top-navigation{display:none}.logo{font-size:19px}.header-actions{gap:7px}.search-box{padding:8px}.search-box input{width:65px}
+.hero{min-height:430px;padding:45px 6%;background-position:center}.hero h1{font-size:42px}.hero p{font-size:12px}main{padding:15px 4% 35px}
+.categories{grid-template-columns:repeat(2,1fr)}.movie-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.poster{height:175px}.section-heading h2{font-size:16px}
+.bottom-navigation{position:fixed;z-index:999;left:50%;bottom:15px;transform:translateX(-50%);width:calc(100% - 30px);max-width:390px;height:66px;display:flex;align-items:center;justify-content:space-around;padding:5px 8px;border:1px solid #ffffff20;border-radius:50px;background:rgba(25,25,25,.91);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 8px 30px #000b}
+.bottom-navigation a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#aaa;font-size:10px;font-weight:600;transition:.2s}.bottom-navigation .nav-icon{font-size:19px}.bottom-navigation a.active{color:var(--gold)}.bottom-navigation a:active{transform:scale(.9)}
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-}
-header{
-  height:76px;padding:0 6%;
-  display:flex;align-items:center;
-  justify-content:space-between;
-  background:#0d1019;
-  border-bottom:1px solid #252a38;
-  position:sticky;top:0;z-index:10;
-}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--gold)}
-nav{display:flex;gap:25px}
-nav a{color:#ddd;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--gold)}
-.actions{display:flex;gap:12px;align-items:center}
-button{cursor:pointer;border:0;font-weight:bold}
-.login{background:transparent;color:white}
-.signup{background:var(--gold);padding:11px 17px;border-radius:5px}
-.hero{
-  min-height:480px;padding:90px 7%;
-  display:flex;align-items:center;
-  background:
-  linear-gradient(90deg,#090b12 10%,rgba(9,11,18,.85) 48%,rgba(9,11,18,.15)),
-  linear-gradient(0deg,#090b12,transparent 65%),
-  radial-gradient(ellipse at 75% 35%,#713d54,#28334c 45%,#101522 80%);
-}
-.hero-content{max-width:590px}
-.tag{color:var(--gold);font-size:13px;font-weight:bold;letter-spacing:3px}
-.hero h1{font-size:clamp(38px,6vw,65px);margin:18px 0;line-height:1.05}
-.hero p{color:#d0d3dc;line-height:1.8;max-width:490px}
-.hero-buttons{display:flex;gap:13px;margin-top:27px}
-.primary{background:var(--gold);padding:14px 22px;border-radius:5px}
-.secondary{background:#333b4b;color:white;padding:14px 22px;border-radius:5px}
-main{padding:38px 6% 70px}
-.section-heading{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:22px;gap:15px
-}
-.section-heading h2{font-size:23px}
-.section-heading span{color:var(--gold);font-size:13px}
-.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
-.category{
- padding:10px 17px;border:1px solid #303748;
- border-radius:22px;background:transparent;color:#ddd
-}
-.category.active,.category:hover{
- background:var(--gold);color:#111;border-color:var(--gold)
-}
-.search{margin-bottom:32px}
-.search input{
- width:100%;background:var(--panel);
- border:1px solid #303748;padding:15px;
- color:white;border-radius:7px;font-size:15px;outline:none
-}
-.movie-grid{
- display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px
-}
-.movie-card{min-width:0;cursor:pointer}
-.poster{
- height:240px;border-radius:9px;overflow:hidden;
- display:flex;align-items:end;padding:15px;
- background:linear-gradient(145deg,#273d56,#a05a55 50%,#171a2a);
- position:relative;
- transition:transform .25s
-}
-.movie-card:nth-child(2n) .poster{
- background:linear-gradient(145deg,#483d66,#bb8051,#151a2b)
-}
-.movie-card:nth-child(3n) .poster{
- background:linear-gradient(145deg,#154b50,#7b8c65,#181d2b)
-}
-.movie-card:nth-child(4n) .poster{
- background:linear-gradient(145deg,#5b2941,#a36b42,#161c2a)
-}
-.poster:hover{transform:translateY(-5px)}
-.poster strong{font-size:19px;text-shadow:0 2px 8px #000}
-.movie-card h3{font-size:15px;margin:12px 0 6px}
-.movie-card p{font-size:12px;color:var(--muted)}
-.empty{color:var(--muted);padding:25px;grid-column:1/-1}
-footer{
- border-top:1px solid #252a38;padding:30px 6%;
- color:var(--muted);text-align:center;font-size:13px;line-height:2
-}
-footer strong{color:var(--gold)}
-@media(max-width:900px){
- .movie-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- nav{gap:12px}
-}
-@media(max-width:600px){
- header{padding:0 4%;height:65px}
- .logo{font-size:18px}
- nav{display:none}
- .signup{padding:9px 11px}
- main{padding:30px 4%}
- .hero{min-height:420px;padding:65px 6%}
- .movie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
- .poster{height:210px}
+@media(max-width:390px){.poster{height:150px}.movie-grid{gap:9px}.language{padding:7px}}
+@media(min-width:701px){.bottom-navigation{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.user-email {
+    display: none;
+    color: #d4af37;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 10px;
+    overflow-wrap: anywhere;
+    max-width: 220px;
 }
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">CINEMAX <span>STORE</span></div>
-  <nav>
-    <a href="#">Home</a>
-    <a href="#movies">Movies</a>
-    <a href="#categories">Categories</a>
-    <a href="#about">About</a>
-  </nav>
-  <div class="actions">
-    <button class="login" onclick="alert('Login feature coming soon!')">Login</button>
-    <button class="signup" onclick="alert('Registration coming soon!')">Sign Up</button>
-  </div>
+<a href="#home" class="logo"><span class="ij">iJ</span> <span class="cinemax">Cinemax</span> <span class="store">Store</span></a>
+<nav class="top-navigation">
+<a href="#home" class="active" data-en="Home" data-sw="Nyumbani">Nyumbani</a>
+<a href="#movies" data-en="Movies" data-sw="Filamu">Filamu</a>
+<a href="#shows" data-en="Shows" data-sw="Vipindi">Vipindi</a>
+<a href="#mylist" data-en="My List" data-sw="Orodha Yangu">Orodha Yangu</a>
+</nav>
+<div class="header-actions">
+<div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Tafuta filamu..."></div>
+<button class="language" id="languageBtn">SW</button>
+<div class="profile-wrap">
+<button class="profile" id="profileBtn" aria-label="Profile">♙</button>
+<div class="dropdown" id="profileDropdown">
+<div id="accountEmail" class="user-email" style="display:none"></div>
+<button id="loginMenu" onclick="openAuth('login')" data-en="Login" data-sw="Ingia">Ingia</button>
+<button id="signupMenu" onclick="openAuth('signup')" data-en="Sign Up" data-sw="Jisajili">Jisajili</button>
+<button id="logoutMenu" onclick="logoutUser()" style="display:none" data-en="Logout" data-sw="Toka">Toka</button>
+</div>
+</div>
+</div>
 </header>
 
-<section class="hero">
-  <div class="hero-content">
-    <div class="tag">YOUR ULTIMATE ENTERTAINMENT HUB</div>
-    <h1>Unlimited Stories.<br> Endless Entertainment.</h1>
-    <p>Discover amazing movies, explore new worlds and enjoy your favourite entertainment in one place.</p>
-    <div class="hero-buttons">
-      <button class="primary" onclick="document.getElementById('movies').scrollIntoView({behavior:'smooth'})">Explore Movies</button>
-      <button class="secondary" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Browse Categories</button>
-    </div>
-  </div>
-</section>
+<section class="hero" id="home"><div class="hero-content">
+<div class="eyebrow">iJ CINEMAX ORIGINAL EXPERIENCE</div>
+<h1 id="heroTitle">Burudani<br><span class="gold">Isiyo na Kikomo</span></h1>
+<p id="heroDescription">Gundua ulimwengu wa filamu na vipindi. Furahia burudani unayoipenda sehemu moja.</p>
+<div class="hero-meta"><span class="gold">★ 9.2</span> &nbsp; FEATURED &nbsp; • &nbsp; MOVIES & SHOWS</div>
+<button class="primary-btn" onclick="showMessage('Karibu iJ Cinemax Store!')" data-en="▶ Explore Now" data-sw="▶ Anza Kutazama">▶ Anza Kutazama</button>
+<button class="secondary-btn" onclick="goTo('movies')" data-en="Browse Movies" data-sw="Tazama Filamu">Tazama Filamu</button>
+</div></section>
 
 <main>
-  <div class="section-heading" id="categories">
-    <h2>Explore Categories</h2>
-    <span>DISCOVER MORE</span>
-  </div>
-
-  <div class="categories">
-    <button class="category active" data-category="All">All</button>
-    <button class="category" data-category="Action">Action</button>
-    <button class="category" data-category="Adventure">Adventure</button>
-    <button class="category" data-category="Drama">Drama</button>
-    <button class="category" data-category="Comedy">Comedy</button>
-    <button class="category" data-category="Thriller">Thriller</button>
-    <button class="category" data-category="Sci-Fi">Sci-Fi</button>
-  </div>
-
-  <div class="section-heading" id="movies">
-    <h2>Featured Movies</h2>
-    <span>EXPLORE OUR COLLECTION</span>
-  </div>
-
-  <div class="search">
-    <input id="search" type="search" placeholder="Search movies by title or category...">
-  </div>
-
-  <div class="movie-grid" id="movieGrid"></div>
+<section class="section"><div class="section-heading"><h2 data-en="Browse by Category" data-sw="Chagua Kategoria">Chagua Kategoria</h2></div>
+<div class="categories">
+<div class="category" onclick="filterMovies('Action')">ACTION</div><div class="category" onclick="filterMovies('Drama')">DRAMA</div>
+<div class="category" onclick="filterMovies('Comedy')">COMEDY</div><div class="category" onclick="filterMovies('Adventure')">ADVENTURE</div>
+<div class="category" onclick="filterMovies('All')">ALL MOVIES</div>
+</div></section>
+<section class="section" id="movies"><div class="section-heading"><h2 data-en="Trending Movies" data-sw="Filamu Zinazovuma">Filamu Zinazovuma</h2><button class="view-all" onclick="filterMovies('All')" data-en="View All →" data-sw="Zote →">Zote →</button></div>
+<div class="movie-grid" id="movieGrid"></div><div class="empty" id="emptyMessage">Hakuna filamu zilizopatikana.</div></section>
+<section class="section" id="shows"><div class="section-heading"><h2 data-en="Popular Shows" data-sw="Vipindi Maarufu">Vipindi Maarufu</h2></div><div class="movie-grid" id="showGrid"></div></section>
+<section class="section" id="mylist"><div class="section-heading"><h2 data-en="My List" data-sw="Orodha Yangu">Orodha Yangu</h2></div><div class="movie-grid" id="myListGrid"></div><div class="empty" id="myListEmpty">Bado hujaongeza filamu kwenye orodha yako.</div></section>
 </main>
 
-<footer id="about">
-  <strong>CINEMAX STORE</strong><br>
-  Your Ultimate Entertainment Hub.<br>
-  © 2026 CINEMAX STORE. All rights reserved.
-</footer>
+<footer><div class="logo"><span class="ij">iJ</span> <span class="cinemax">Cinemax</span> <span class="store">Store</span></div><div>Your Ultimate Entertainment Hub.</div><div>© 2026 iJ Cinemax Store. All rights reserved.</div></footer>
+<nav class="bottom-navigation" id="bottomNavigation">
+<a href="#home" class="active"><span class="nav-icon">⌂</span><span data-en="Home" data-sw="Nyumbani">Nyumbani</span></a>
+<a href="#movies"><span class="nav-icon">▣</span><span data-en="Movies" data-sw="Filamu">Filamu</span></a>
+<a href="#shows"><span class="nav-icon">▤</span><span data-en="Shows" data-sw="Vipindi">Vipindi</span></a>
+<a href="#mylist"><span class="nav-icon">♡</span><span data-en="My List" data-sw="Orodha">Orodha</span></a>
+</nav>
 
+<div class="modal" id="messageModal"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><h2>iJ Cinemax Store</h2><p id="modalText"></p><button class="primary-btn" onclick="closeModal()">OK</button></div></div>
+
+<div class="modal" id="authModal">
+<div class="modal-box auth-box">
+<button class="close" onclick="closeAuth()">×</button>
+<h2 id="authTitle" style="text-align:center">Ingia</h2>
+<p class="auth-subtitle" id="authSubtitle">Ingia kwenye akaunti yako ya iJ Cinemax Store.</p>
+<form id="authForm">
+<div id="nameField" style="display:none"><label for="authName" id="nameLabel">Jina kamili</label><input id="authName" type="text" autocomplete="name" placeholder="Andika jina lako"></div>
+<label for="authEmail" id="emailLabel">Barua pepe</label><input id="authEmail" type="email" autocomplete="email" required placeholder="mfano@email.com">
+<label for="authPassword" id="passwordLabel">Nenosiri</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="Angalau herufi 6">
+<div class="forgot-row" id="forgotRow"><button type="button" class="forgot-btn" onclick="resetPassword()" id="forgotBtn">Umesahau nenosiri?</button></div>
+<p class="auth-error" id="authError" role="alert"></p><p class="auth-success" id="authSuccess" role="status"></p>
+<button class="primary-btn auth-submit" id="authSubmit" type="submit">Ingia</button>
+</form>
+<p class="auth-switch"><span id="switchPrompt">Huna akaunti?</span> <button type="button" id="switchAuth" onclick="switchAuthMode()">Jisajili</button></p>
+</div></div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script>
+/* Firebase configuration ya iJ Cinemax Store */
+const firebaseConfig = {
+  apiKey: "AIzaSyD2mtP0AUnGzr6ul83nFCM10ooKtcvacy0",
+  authDomain: "ij-cinemax-store.firebaseapp.com",
+  projectId: "ij-cinemax-store",
+  storageBucket: "ij-cinemax-store.firebasestorage.app",
+  messagingSenderId: "27721750006",
+  appId: "1:27721750006:web:33e0ac9e5d96fca36fe3d7"
+};
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
 const movies = [
- {title:"The Last Horizon",category:"Adventure",year:"2026"},
- {title:"Shadow Mission",category:"Action",year:"2026"},
- {title:"Beyond Tomorrow",category:"Sci-Fi",year:"2025"},
- {title:"Hidden Truth",category:"Thriller",year:"2026"},
- {title:"Life Unscripted",category:"Drama",year:"2025"},
- {title:"The Great Escape",category:"Action",year:"2026"},
- {title:"Wild Journey",category:"Adventure",year:"2025"},
- {title:"Funny Business",category:"Comedy",year:"2026"},
- {title:"Dark Secrets",category:"Thriller",year:"2025"},
- {title:"New Beginning",category:"Drama",year:"2026"}
+{id:1,title:"The Last Journey",year:"2026",rating:"8.9",genre:"Adventure",type:"movie",image:"photo-1440404653325-ab127d49abc1"},
+{id:2,title:"Dark Horizon",year:"2025",rating:"8.7",genre:"Action",type:"movie",image:"photo-1500530855697-b586d89ba3ee"},
+{id:3,title:"Hidden Truth",year:"2026",rating:"9.1",genre:"Drama",type:"movie",image:"photo-1518709268805-4e9042af9f23"},
+{id:4,title:"Beyond The Sky",year:"2025",rating:"8.5",genre:"Adventure",type:"movie",image:"photo-1470252649378-9c29740c9fa8"},
+{id:5,title:"The Final Code",year:"2026",rating:"8.8",genre:"Action",type:"movie",image:"photo-1519608487953-e999c86e7455"},
+{id:6,title:"Love & Life",year:"2025",rating:"8.4",genre:"Drama",type:"movie",image:"photo-1518837695005-2083093ee35b"},
+{id:7,title:"The Great Escape",year:"2026",rating:"8.6",genre:"Action",type:"movie",image:"photo-1500534623283-312aade485b7"},
+{id:8,title:"Wild Dreams",year:"2025",rating:"8.2",genre:"Comedy",type:"movie",image:"photo-1470770841072-f978cf4d019e"},
+{id:9,title:"City Nights",year:"2026",rating:"8.9",genre:"Drama",type:"show",image:"photo-1519608487953-e999c86e7455"},
+{id:10,title:"The Unknown",year:"2025",rating:"9.0",genre:"Adventure",type:"show",image:"photo-1500530855697-b586d89ba3ee"},
+{id:11,title:"Beyond Limits",year:"2026",rating:"8.7",genre:"Action",type:"show",image:"photo-1470252649378-9c29740c9fa8"},
+{id:12,title:"New Beginnings",year:"2025",rating:"8.5",genre:"Drama",type:"show",image:"photo-1440404653325-ab127d49abc1"}
 ];
 
-let selectedCategory = "All";
+let myList = JSON.parse(localStorage.getItem("ijMyList") || "[]");
+let currentLanguage = localStorage.getItem("ijLanguage") || "sw";
+let currentFilter = "All";
+let authMode = "login";
 
-function displayMovies(){
- const query = document.getElementById("search").value.toLowerCase();
- const filtered = movies.filter(movie =>
-  (selectedCategory === "All" || movie.category === selectedCategory) &&
-  (movie.title.toLowerCase().includes(query) ||
-   movie.category.toLowerCase().includes(query))
- );
-
- const grid = document.getElementById("movieGrid");
- grid.innerHTML = "";
-
- if(!filtered.length){
-  grid.innerHTML='<div class="empty">No movies found. Try another search.</div>';
-  return;
- }
-
- filtered.forEach(movie=>{
-  const card=document.createElement("div");
-  card.className="movie-card";
-  const poster=document.createElement("div");
-  poster.className="poster";
-  const title=document.createElement("strong");
-  title.textContent=movie.title;
-  poster.appendChild(title);
-  const heading=document.createElement("h3");
-  heading.textContent=movie.title;
-  const details=document.createElement("p");
-  details.textContent=movie.category+" • "+movie.year;
-  card.append(poster,heading,details);
-  grid.appendChild(card);
- });
+function imageUrl(id){return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=500&q=80`;}
+function createCard(movie){return `<article class="movie-card"><div class="poster" onclick="showMovie(${movie.id})"><img src="${imageUrl(movie.image)}" alt="${movie.title}" loading="lazy"><span class="rating">★ ${movie.rating}</span><button class="play-button" onclick="event.stopPropagation();showMovie(${movie.id})">▶</button></div><div class="movie-title">${movie.title}</div><div class="movie-info">${movie.year} • ${movie.genre}</div><button class="add-list" onclick="toggleList(${movie.id})">${myList.includes(movie.id)?"✓ My List":"+ My List"}</button></article>`;}
+function renderMovies(){
+const search=document.getElementById("searchInput").value.toLowerCase();
+const filtered=movies.filter(m=>m.type==="movie"&&(currentFilter==="All"||m.genre===currentFilter)&&m.title.toLowerCase().includes(search));
+document.getElementById("movieGrid").innerHTML=filtered.map(createCard).join("");
+document.getElementById("emptyMessage").style.display=filtered.length?"none":"block";
+document.getElementById("showGrid").innerHTML=movies.filter(m=>m.type==="show").map(createCard).join("");
+const saved=movies.filter(m=>myList.includes(m.id));
+document.getElementById("myListGrid").innerHTML=saved.map(createCard).join("");
+document.getElementById("myListEmpty").style.display=saved.length?"none":"block";
 }
+function filterMovies(category){currentFilter=category;goTo("movies");renderMovies();}
+function toggleList(id){myList=myList.includes(id)?myList.filter(x=>x!==id):[...myList,id];localStorage.setItem("ijMyList",JSON.stringify(myList));renderMovies();}
+function showMovie(id){const movie=movies.find(m=>m.id===id);showMessage(`${movie.title} (${movie.year}) • ${movie.genre}. Hii ni filamu ya mfano. Video na download vitaunganishwa baadaye kwa maudhui yenye leseni.`);}
+function showMessage(message){document.getElementById("modalText").textContent=message;document.getElementById("messageModal").classList.add("show");}
+function closeModal(){document.getElementById("messageModal").classList.remove("show");}
+function goTo(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
 
-document.querySelectorAll(".category").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  selectedCategory=button.dataset.category;
-  displayMovies();
- });
+function openAuth(mode){
+authMode=mode;document.getElementById("profileDropdown").classList.remove("show");
+document.getElementById("authForm").reset();clearAuthNotice();
+document.getElementById("authModal").classList.add("show");updateAuthLanguage();
+}
+function closeAuth(){document.getElementById("authModal").classList.remove("show");}
+function switchAuthMode(){openAuth(authMode==="login"?"signup":"login");}
+function clearAuthNotice(){document.getElementById("authError").style.display="none";document.getElementById("authSuccess").style.display="none";}
+function notice(type,message){const el=document.getElementById(type==="error"?"authError":"authSuccess");el.textContent=message;el.style.display="block";}
+function updateAuthLanguage(){
+const sw=currentLanguage==="sw",signup=authMode==="signup";
+document.getElementById("authTitle").textContent=signup?(sw?"Jisajili":"Create Account"):(sw?"Ingia":"Login");
+document.getElementById("authSubtitle").textContent=signup?(sw?"Fungua akaunti yako ya iJ Cinemax Store.":"Create your iJ Cinemax Store account."):(sw?"Ingia kwenye akaunti yako ya iJ Cinemax Store.":"Sign in to your iJ Cinemax Store account.");
+document.getElementById("nameField").style.display=signup?"block":"none";
+document.getElementById("authName").required=signup;
+document.getElementById("nameLabel").textContent=sw?"Jina kamili":"Full name";
+document.getElementById("emailLabel").textContent=sw?"Barua pepe":"Email address";
+document.getElementById("passwordLabel").textContent=sw?"Nenosiri":"Password";
+document.getElementById("authName").placeholder=sw?"Andika jina lako":"Enter your name";
+document.getElementById("authEmail").placeholder=sw?"mfano@email.com":"name@example.com";
+document.getElementById("authPassword").placeholder=sw?"Angalau herufi 6":"At least 6 characters";
+document.getElementById("forgotRow").style.display=signup?"none":"block";
+document.getElementById("forgotBtn").textContent=sw?"Umesahau nenosiri?":"Forgot password?";
+document.getElementById("authSubmit").textContent=signup?(sw?"Tengeneza Akaunti":"Create Account"):(sw?"Ingia":"Login");
+document.getElementById("switchPrompt").textContent=signup?(sw?"Tayari una akaunti?":"Already have an account?"):(sw?"Huna akaunti?":"Don't have an account?");
+document.getElementById("switchAuth").textContent=signup?(sw?"Ingia":"Login"):(sw?"Jisajili":"Sign Up");
+}
+function firebaseErrorMessage(error){
+const sw=currentLanguage==="sw";
+const messages={
+"auth/email-already-in-use":sw?"Barua pepe hii tayari imesajiliwa. Jaribu kuingia.":"This email is already registered. Try logging in.",
+"auth/invalid-email":sw?"Muundo wa barua pepe si sahihi.":"Please enter a valid email address.",
+"auth/weak-password":sw?"Nenosiri ni dhaifu. Tumia angalau herufi 6.":"Password is too weak. Use at least 6 characters.",
+"auth/user-not-found":sw?"Akaunti hii haijapatikana.":"No account was found with this email.",
+"auth/wrong-password":sw?"Nenosiri si sahihi.":"Incorrect password.",
+"auth/invalid-credential":sw?"Barua pepe au nenosiri si sahihi.":"Email or password is incorrect.",
+"auth/too-many-requests":sw?"Umejaribu mara nyingi. Subiri kidogo kisha ujaribu tena.":"Too many attempts. Please wait and try again.",
+"auth/network-request-failed":sw?"Tatizo la intaneti. Hakikisha umeunganishwa.":"Network error. Check your internet connection.",
+"auth/operation-not-allowed":sw?"Email/Password haijawashwa kwenye Firebase Authentication.":"Email/Password sign-in is not enabled in Firebase Authentication."
+};
+return messages[error.code]||(sw?"Imeshindikana: "+error.message:"Something went wrong: "+error.message);
+}
+document.getElementById("authForm").addEventListener("submit",async function(e){
+e.preventDefault();clearAuthNotice();
+const email=document.getElementById("authEmail").value.trim();
+const password=document.getElementById("authPassword").value;
+const name=document.getElementById("authName").value.trim();
+const submit=document.getElementById("authSubmit");
+submit.disabled=true;submit.textContent=currentLanguage==="sw"?"Inachakata...":"Please wait...";
+try{
+if(authMode==="signup"){
+if(!name)throw {code:"auth/missing-name",message:currentLanguage==="sw"?"Tafadhali andika jina lako.":"Please enter your name."};
+const result=await auth.createUserWithEmailAndPassword(email,password);
+await result.user.updateProfile({displayName:name});
+notice("success",currentLanguage==="sw"?"Akaunti imetengenezwa kikamilifu!":"Your account has been created successfully!");
+setTimeout(closeAuth,1200);
+}else{
+await auth.signInWithEmailAndPassword(email,password);
+notice("success",currentLanguage==="sw"?"Umeingia kikamilifu!":"You are now signed in!");
+setTimeout(closeAuth,900);
+}
+}catch(error){notice("error",error.code==="auth/missing-name"?error.message:firebaseErrorMessage(error));}
+finally{submit.disabled=false;updateAuthLanguage();}
 });
+async function resetPassword(){
+clearAuthNotice();const email=document.getElementById("authEmail").value.trim();
+if(!email){notice("error",currentLanguage==="sw"?"Andika barua pepe yako kwanza, kisha bonyeza Umesahau nenosiri.":"Enter your email address first, then click Forgot password.");return;}
+try{await auth.sendPasswordResetEmail(email);notice("success",currentLanguage==="sw"?"Kiungo cha kubadilisha nenosiri kimetumwa kwenye barua pepe yako.":"Password reset link sent to your email.");}
+catch(error){notice("error",firebaseErrorMessage(error));}
+}
+async function logoutUser(){
+document.getElementById("profileDropdown").classList.remove("show");
+try{await auth.signOut();showMessage(currentLanguage==="sw"?"Umetoka kwenye akaunti yako.":"You have signed out.");}
+catch(error){showMessage(firebaseErrorMessage(error));}
+}
+function updateProfileMenu(user){
+const loggedIn=!!user;
+document.getElementById("loginMenu").style.display=loggedIn?"none":"block";
+document.getElementById("signupMenu").style.display=loggedIn?"none":"block";
+document.getElementById("logoutMenu").style.display=loggedIn?"block":"none";
+const email=document.getElementById("accountEmail");
+email.style.display=loggedIn?"block":"none";
+email.textContent=loggedIn?(user.displayName?user.displayName+" · ":"")+user.email:"";
+document.getElementById("profileBtn").textContent=loggedIn?"✓":"♙";
+document.getElementById("profileBtn").title=loggedIn?(user.displayName||user.email):"Profile";
+}
+auth.onAuthStateChanged(updateProfileMenu);
 
-document.getElementById("search").addEventListener("input",displayMovies);
-displayMovies();
+document.getElementById("profileBtn").addEventListener("click",()=>document.getElementById("profileDropdown").classList.toggle("show"));
+document.addEventListener("click",e=>{if(!e.target.closest(".profile-wrap"))document.getElementById("profileDropdown").classList.remove("show");});
+document.getElementById("searchInput").addEventListener("input",renderMovies);
+function setLanguage(lang){
+currentLanguage=lang;localStorage.setItem("ijLanguage",lang);document.getElementById("languageBtn").textContent=lang.toUpperCase();
+document.querySelectorAll("[data-en]").forEach(el=>{el.textContent=el.dataset[lang];});
+document.getElementById("searchInput").placeholder=lang==="sw"?"Tafuta filamu...":"Search movies...";
+document.getElementById("heroTitle").innerHTML=lang==="sw"?'Burudani<br><span class="gold">Isiyo na Kikomo</span>':'Unlimited<br><span class="gold">Entertainment</span>';
+document.getElementById("heroDescription").textContent=lang==="sw"?"Gundua ulimwengu wa filamu na vipindi. Furahia burudani unayoipenda sehemu moja.":"Explore a world of movies and shows. Enjoy the entertainment you love, all in one place.";
+updateAuthLanguage();renderMovies();
+}
+document.getElementById("languageBtn").addEventListener("click",()=>setLanguage(currentLanguage==="sw"?"en":"sw"));
+document.querySelectorAll("#bottomNavigation a").forEach(link=>{link.addEventListener("click",function(){document.querySelectorAll("#bottomNavigation a").forEach(item=>item.classList.remove("active"));this.classList.add("active");});});
+document.getElementById("authModal").addEventListener("click",e=>{if(e.target.id==="authModal")closeAuth();});
+document.getElementById("messageModal").addEventListener("click",e=>{if(e.target.id==="messageModal")closeModal();});
+setLanguage(currentLanguage);renderMovies();
 </script>
-
 </body>
 </html>
